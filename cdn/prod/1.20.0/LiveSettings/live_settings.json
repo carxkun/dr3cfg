@@ -1,0 +1,33 @@
+{
+    "format": 1,
+    "values": [
+        {
+            "key": "hard_currency_sale",
+            "value": "false",
+            "endDate": 0,
+            "author": "Upload References",
+            "uploadDate": 1797004600
+        },
+        {
+            "key": "carx_store_redirect",
+            "value": "false",
+            "endDate": 0,
+            "author": "Upload References",
+            "uploadDate": 1797004600
+        },
+        {
+            "key": "rate_app_window",
+            "value": "true",
+            "endDate": 0,
+            "author": "Upload References",
+            "uploadDate": 1797004600
+        },
+        {
+            "key": "social_network_rewards",
+            "value": "true",
+            "endDate": 0,
+            "author": "Upload References",
+            "uploadDate": 1797004600
+        }
+    ]
+}
