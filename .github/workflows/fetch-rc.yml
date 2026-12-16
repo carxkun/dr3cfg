@@ -1,0 +1,30 @@
+name: fetch-rc
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-rc.yml"
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: download RC CDN files from cloudfront
+        run: |
+          set -e
+          mkdir -p cdn/rc/1.20.0 cdn/prod/1.20.0/LiveSettings cdn/prod/1.20.0 assetbundles/prod/1.20.0/1999/Android files/dev/offers files/dev/battle_pass
+          dl() { curl -fsSL --retry 3 -o "$1" "https://d1of2ksd35pawn.cloudfront.net/$2"; }
+          dl cdn/rc/1.20.0/ReferencesData.dat cdn/rc/1.20.0/ReferencesData.dat
+          dl cdn/rc/1.20.0/ReferencesDynamicData.dat cdn/rc/1.20.0/ReferencesDynamicData.dat
+          dl cdn/rc/1.20.0/ReferencesPreloaderData.dat cdn/rc/1.20.0/ReferencesPreloaderData.dat
+          dl cdn/prod/1.20.0/LiveSettings/live_settings.json cdn/rc/1.20.0/LiveSettings/live_settings.json
+          dl cdn/prod/1.20.0/server_configs_view.json cdn/rc/1.20.0/server_configs_view.json
+          for n in tracks dots_car localization music; do dl "assetbundles/prod/1.20.0/1999/Android/${n}_catalog_2026.12.14.14.50.15.hash" "assetbundles/prod/1.20.0/1999/Android/${n}_catalog_2026.12.14.14.50.15.hash"; done
+          for f in offers/car_vankel_r7d_reanimation_special_offer.png offers/car_nishimo_si5_burst_special_offer.png offers/electrics_ecu_stage4_special_offer.png offers/car_kyoto_srr_nutcracker_special_offer.png battle_pass/garage_button_season_17.png; do dl "files/dev/$f" "files/dev/$f"; done
+          git config user.name dr3ci
+          git config user.email dr3ci@users.noreply.github.com
+          git add -A
+          git commit -m "fetch rc cdn" || echo "no changes"
+          git push
