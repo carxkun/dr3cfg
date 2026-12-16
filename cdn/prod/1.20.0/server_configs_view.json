@@ -1,0 +1,12 @@
+﻿{
+  "default": {
+    "version": "1.20.0",
+    "timeout_in_seconds": 30,
+    "references_path": "rc/1.20.0/ReferencesData.dat",
+    "references_dynamic_path": "rc/1.20.0/ReferencesDynamicData.dat",
+    "references_preloader_path": "rc/1.20.0/ReferencesPreloaderData.dat",
+    "references_crc32": "2983854678",
+    "references_dynamic_crc32": "3645545428",
+    "references_preloader_crc32": "80963398"
+  }
+}
